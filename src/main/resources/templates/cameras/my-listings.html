@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Listings - Camera Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-camera"></i> Camera Marketplace</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/dashboard">Dashboard</a>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-store"></i> My Camera Listings</h2>
+            <a href="/cameras/add" class="btn btn-success">
+                <i class="fas fa-plus"></i> Add New Listing
+            </a>
+        </div>
+
+        <div class="row" th:if="${cameras != null and !cameras.isEmpty()}">
+            <div class="col-md-6 col-lg-4 mb-4" th:each="camera : ${cameras}">
+                <div class="card h-100">
+                    <img th:src="${camera.imageUrl ?: '/images/camera-placeholder.jpg'}"
+                         class="card-img-top" alt="Camera" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${camera.brand + ' ' + camera.model}">Camera Name</h5>
+                        <p class="card-text" th:text="${#strings.abbreviate(camera.description, 80)}">Description</p>
+                        <p class="h5 text-success" th:text="'$' + ${camera.price}">$999</p>
+                        <div class="mb-2">
+                            <span class="badge bg-secondary me-1" th:text="${camera.condition}">Condition</span>
+                            <span class="badge" th:classappend="${camera.available ? 'bg-success' : 'bg-danger'}"
+                                  th:text="${camera.available ? 'Available' : 'Sold'}">Status</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="btn-group w-100" role="group">
+                            <a th:href="@{/cameras/{id}(id=${camera.id})}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-eye"></i> View
+                            </a>
+                            <a th:href="@{/cameras/edit/{id}(id=${camera.id})}" class="btn btn-outline-warning btn-sm"
+                               th:if="${camera.available}">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <form th:action="@{/cameras/delete/{id}(id=${camera.id})}" method="post" class="d-inline"
+                                  onsubmit="return confirm('Are you sure you want to delete this listing?')">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${cameras == null or cameras.isEmpty()}" class="text-center py-5">
+            <i class="fas fa-store fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">No listings yet</h4>
+            <p class="text-muted">Start selling your cameras today!</p>
+            <a href="/cameras/add" class="btn btn-success btn-lg">
+                <i class="fas fa-plus"></i> Create Your First Listing
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+spring:
+    application:
+        name: camera-project
+
+    datasource:
+      url: jdbc:mysql://localhost:3306/camera_info?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      username: root
+      password: admin
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+    jpa:
+      hibernate:
+        ddl-auto: update
+      show-sql: false
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.MySQLDialect
+          format_sql: true
+          hbm2ddl:
+            auto: update
+          globally_quoted_identifiers: true
+      open-in-view: false
+
+    sql:
+      init:
+        mode: never
